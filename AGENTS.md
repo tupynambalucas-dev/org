@@ -6,6 +6,7 @@ This document serves as the root context router (Layer 1) for AI agents operatin
 ## Workspace Navigation
 
 - [README.md](./README.md): Primary developer documentation and Mani workspace orchestration runbook.
+- [references](./references/AGENTS.md): Organization-wide Diataxis technical documentation hub (`tutorials/`, `how-to-guides/`, `reference/`, `explanation/`), including enterprise token governance (`ci-`, `ops-`, `app-`, `bot-`, `sys-`, `audit-`).
 - [mani.yaml](./mani.yaml): Declarative multi-repository manifest managing foundation (`core`), product portfolio (`ecosystem`), and developer (`user`) repositories, remotes, and batch tasks.
 - [tupynambalucas-dev.code-workspace](./tupynambalucas-dev.code-workspace): Canonical multi-root IDE workspace binding foundation, product ecosystem, and developer repositories.
 - [LICENSE](./LICENSE): Apache License 2.0 governing meta-repository orchestration assets.
