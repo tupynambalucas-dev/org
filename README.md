@@ -87,6 +87,8 @@ The ecosystem resolves development credentials across three cascading tiers so w
 2. **Local and Ancestor `.env` Files**: If environment variables are absent from the shell, sovereign MCP launchers (`scripts/launcher.cjs`) walk up the directory tree to discover `.env` files in the child repository or at the `org` root (copied from [`.env.example`](./.env.example)).
 3. **Infisical CLI Fallback**: If neither process variables nor `.env` files satisfy required keys, launchers invoke `infisical export` using authenticated Machine Identity credentials or developer login sessions.
 
+For the authoritative Diataxis documentation hub covering enterprise token planes (`ci-`, `ops-`, `app-`, `bot-`, `sys-`, `audit-`), permission ceilings, TTL policies, and Bounded Context mappings across repositories, see [`references/README.md`](./references/README.md).
+
 ### B. Enterprise AI Agent Mesh Dual Consumption Model
 
 ```mermaid
@@ -118,8 +120,10 @@ flowchart LR
 ### Prerequisites
 
 - **Git**: `>= 2.40` (configured with Ed25519 SSH commit signing)
+- **Node.js**: `>= 22.18` (for `pnpm` workspaces and Cloudflare's official `cf` CLI)
 - **Mani CLI**: `>= 0.30` (multi-repository orchestrator)
 - **Infisical CLI**: `>= 0.31` (secret management)
+- **Cloudflare CLI (`cf`)**: `>= 0.15` (installed globally via `npm install --global cf` — never Scoop/Choco)
 
 Install `mani` on Windows via Scoop (or via the corporate WSL2 distribution `tupynambalucas-dev`):
 
