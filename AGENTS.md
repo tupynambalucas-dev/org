@@ -93,8 +93,9 @@ Architectural blueprints, technical analyses, and execution reports follow stric
 Agents operating at the `org` meta-repository layer MUST autonomously engage the domain skills provided by [`agent-mesh`](./agent-mesh/plugins/README.md):
 
 - **Atelier Plugin (`@tupynambalucas-dev/plugin-atelier`)**: `router-architect`, `skill-architect`, `rule-architect`, `hook-architect`, `plugin-architect`, `plan-architect`.
+- **Identity & Multi-Provider Apps Plugin (`@tupynambalucas-dev/plugin-identity`)**: `app-manifest-architect`, `github-app-operator`, `discord-app-operator`, `gcloud-app-operator`, `identity-portal-dev`, `identity-pr-gates`, `token-broker-operator`.
 - **GitHub Domain Plugins (`@tupynambalucas-dev/plugin-github-*`)**:
-  - **`github-org`**: `github-org-operator`, `github-ruleset-operator`, `github-security-auditor`, `github-app-operator`.
+  - **`github-org`**: `github-org-operator`, `github-ruleset-operator`, `github-security-auditor`.
   - **`github-repo`**: `github-repo-architect`, `readme-architect`, `readme-auditor`, `monorepo-architect`, `community-health-architect`, `license-architect`, `github-standards-architect`, `mani-operator`.
   - **`github-flow`**: `github-flow-operator`.
   - **`github-actions`**: `github-actions-operator`.
