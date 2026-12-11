@@ -71,7 +71,7 @@ Use this recipe when wiring Discord notifications and guild automation.
 1. Create the bot identity declaratively in `foundation/identity/apps/discord/<app-slug>/{manifest.json,description.md,README.md}` first.
 2. In the Discord Developer Portal, select **"Build a bot"** on onboarding (never Discord Social SDK or Activities), and configure `Public Bot: OFF`, all 3 Privileged Gateway Intents `OFF`, and `Guild Install` only.
 3. Invite the bot with canonical `ops` bitfield **`805325968`** (`MANAGE_CHANNELS`, `VIEW_AUDIT_LOG`, `VIEW_CHANNEL`, `SEND_MESSAGES`, `EMBED_LINKS`, `MANAGE_ROLES` for `PUT /channels/{id}/permissions/{overwrite}`, and `MANAGE_WEBHOOKS` — never `Administrator` or `Manage Guild`).
-4. Store `DISCORD_BOT_TOKEN` (`bot-foundation-discord-org-communications`) and `DISCORD_GUILD_ID` **only** in Infisical (`/communications/discord`) and local `org/.env` for `@tupynambalucas-dev/mcp-discord` (and future `platform/communications/discord` in Phase 6A).
+4. Store `DISCORD_BOT_TOKEN` (`bot-foundation-discord-org-comms`) and `DISCORD_GUILD_ID` **only** in Infisical (`/communications/discord`) and local `org/.env` for `@tupynambalucas-dev/mcp-discord` (and future `platform/communications/discord` in Phase 6A).
 5. Use `@tupynambalucas-dev/mcp-discord` to provision the private `Operations` category (`denyEveryoneView: true` with bot self-lockout prevention), channels, and **five channel-scoped Incoming Webhooks** (`app-communications-notifications-webhooks`).
 6. Inject **only** the `DISCORD_WEBHOOK_*` URLs, `NOTIFICATIONS_API_KEY` (`app-communications-notifications-api`), and `TURNSTILE_SECRET_KEY` into `tupynambalucas-communications-notifications`. Never inject `DISCORD_BOT_TOKEN` into `notifications/`.
 
