@@ -53,7 +53,7 @@ flowchart LR
 
 ### 2.4 `bot-` (Chat and Community Bot Identity Plane)
 - **Principal**: Autonomous bot identities declared as Single Source of Truth (SSOT) manifests under `foundation/identity/apps/discord/`.
-- **Why it is separate**: A Discord Bot Token (`bot-foundation-discord-org-communications`) has guild-level REST capabilities (`MANAGE_CHANNELS`, `MANAGE_WEBHOOKS`, RBAC overwrites). Isolating `bot-` from `app-` enforces our **Stateless Notification Hub Invariant**: `platform/communications/notifications` (`notify.tupynambalucas.dev`) holds **only** channel-scoped `app-` Incoming Webhooks and **never** receives a `bot-` token. Only `@tupynambalucas-dev/mcp-discord` (local ops) and the dedicated `platform/communications/discord` Bounded Context (Phase 6A) may hold `bot-` credentials.
+- **Why it is separate**: A Discord Bot Token (`bot-foundation-discord-org-comms`) has guild-level REST capabilities (`MANAGE_CHANNELS`, `MANAGE_WEBHOOKS`, RBAC overwrites). Isolating `bot-` from `app-` enforces our **Stateless Notification Hub Invariant**: `platform/communications/notifications` (`notify.tupynambalucas.dev`) holds **only** channel-scoped `app-` Incoming Webhooks and **never** receives a `bot-` token. Only `@tupynambalucas-dev/mcp-discord` (local ops) and the dedicated `platform/communications/discord` Bounded Context (Phase 6A) may hold `bot-` credentials.
 
 ### 2.5 `sys-` (External Organization System User Plane)
 - **Principal**: Organization-owned machine accounts inside third-party business portfolios, most notably Meta Business Portfolio System Users (`sys-platform-communications-meta-graph`).
@@ -85,7 +85,7 @@ Our naming grammar binds each token directly to its monorepo Bounded Context (`<
 | **`app-`** | `app-communications-notifications-api` | `platform` + `foundation` + `agent-mesh` | `communications/notifications` | Runtime Bearer token (`NOTIFICATIONS_API_KEY`) protecting `POST /api/notify` and `POST /api/notify/app-change`. |
 | **`app-`** | `app-communications-notifications-webhooks` | `platform` | `communications/notifications` | Five channel-scoped Discord Incoming Webhooks (`DISCORD_WEBHOOK_*`); zero Bot Token exposure. |
 | **`app-`** | `app-foundation-meta-webhook-hmac` | `foundation` + `platform` + `agent-mesh` | `identity/apps/meta` + `communications/meta` | Runtime HMAC secret (`META_APP_SECRET`) for `X-Hub-Signature-256` verification over `rawBody`. |
-| **`bot-`** | `bot-foundation-discord-org-communications` | `foundation` + `agent-mesh` + `platform` | `identity/apps/discord/org-communications` | Discord Bot Token (`DISCORD_BOT_TOKEN`, bitfield `805325968`) for private `Operations` RBAC, audit logs, and future `communications/discord`. |
+| **`bot-`** | `bot-foundation-discord-org-comms` | `foundation` + `agent-mesh` + `platform` | `identity/apps/discord/org-comms` | Discord Bot Token (`DISCORD_BOT_TOKEN`, bitfield `805325968`) for private `Operations` RBAC, audit logs, and future `communications/discord`. |
 | **`sys-`** | `sys-platform-communications-meta-graph` | `platform` + `agent-mesh` | `communications/meta` *(Phase 6B)* | Meta Business System User Token (`META_SYSTEM_USER_TOKEN`) scoped strictly to WhatsApp HSM outbound and Instagram editorial publishing (never 1:1 DM, which belongs to `ecosystem/commercial/omnichannel`). |
 | **`audit-`** | `audit-org-cloudflare-readonly` | `org` | Organization-wide | Optional read-only compliance token (`Account Settings: Read`, `Audit Logs: Read`, `Workers Metadata Read-Only`). |
 

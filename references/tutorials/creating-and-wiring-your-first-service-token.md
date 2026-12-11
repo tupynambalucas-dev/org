@@ -72,7 +72,7 @@ In `platform/.github/workflows/deploy-discord.yml`, pin `cloudflare/wrangler-act
 ## Step 5: Wire Runtime and Bot Credentials Separately
 
 Do **not** reuse your `ci-` token for runtime traffic or Discord API calls. Instead, keep runtime planes strictly isolated:
-- **`bot-foundation-discord-org-communications`** (`DISCORD_BOT_TOKEN`): stored in Infisical `/communications/discord` and uploaded as a Cloudflare Worker Secret (`wrangler secret put DISCORD_BOT_TOKEN`) — never stored in GitHub Actions.
+- **`bot-foundation-discord-org-comms`** (`DISCORD_BOT_TOKEN`): stored in Infisical `/communications/discord` and uploaded as a Cloudflare Worker Secret (`wrangler secret put DISCORD_BOT_TOKEN`) — never stored in GitHub Actions.
 - **`app-platform-communications-discord-interactions`** (`DISCORD_PUBLIC_KEY`, `DISCORD_APPLICATION_ID`): used strictly for Ed25519 signature verification on inbound HTTP Interactions.
 
 ---
