@@ -206,3 +206,9 @@ tasks:
     target:
       projects: [foundation]
     cmd: gh tl verify
+
+  audit-agents:
+    desc: Audit hierarchical AGENTS.md context routers across all synced repositories
+    target:
+      projects: [org]
+    cmd: node ./agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audit-agents.cjs --all
