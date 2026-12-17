@@ -1,27 +1,30 @@
-# User Professional Subsystem Agent Context Router
+<context-hierarchy>
+  <parent src="../AGENTS.md" type="global-rules" />
+  <system-instruction>
+    AGENT: You are operating in the user professional namespace (org/user). If you have not read "../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
+  </system-instruction>
+</context-hierarchy>
 
-This document serves as the Layer 2 context router for AI agents operating within the
-individual developer professional namespace (`user/`) of the `tupynambalucas-dev/org` meta-repository.
+# User Professional Subsystem Agent Context Router (`org/user`)
 
-## Workspace Navigation
+Layer-2 context router for the individual developer namespace (`user/`) inside `tupynambalucas-dev/org`, coordinating `@tupynambalucas` personal repositories.
 
-- [README.md](./README.md): Primary developer documentation and subsystem overview.
-- [mani.yaml](./mani.yaml): Declarative multi-repository manifest for user repositories.
-- [tupynambalucas-user.code-workspace](./tupynambalucas-user.code-workspace): Dedicated VS Code workspace for the developer persona.
-- [profile](./profile/AGENTS.md): Developer profile repository, stats layout, and portfolio positioning.
-- [academic-lab](./academic-lab/AGENTS.md): Academic research monorepo, technical notes, and Docusaurus documentation preset.
-
-## Identity & Governance Standards
-
-- **Git Identity**: `Tupynamba Lucas V. R.` (`tupynambalucas@gmail.com`).
-- **Cryptographic Signature**: Commits must be signed with `~/.ssh/github_tupynambalucas_ed25519.pub`.
-- **Zero-Emoji Policy**: Emojis are strictly forbidden across code, commits, and PR descriptions.
-- **Conventional Commits**: All commit messages must follow `<type>(<scope>): <description>`.
-
-## Multi-Repository Operations
+## Verification Commands (Commands-First)
 
 ```bash
 mani sync
 mani run status
 mani run branch
 ```
+
+## Workspace Navigation
+
+| Structural Unit | Context Router / File | Documentation | Responsibility |
+| :--- | :--- | :--- | :--- |
+| **User Manifest** | [`mani.yaml`](./mani.yaml) | [`README.md`](./README.md) | Declarative Mani orchestration for `@tupynambalucas` repositories. |
+| **Developer Profile** | [`profile/AGENTS.md`](./profile/AGENTS.md) | [`profile/README.md`](./profile/README.md) | Special GitHub profile repository and SVG stats renderer. |
+| **Academic Lab** | [`academic-lab/AGENTS.md`](./academic-lab/AGENTS.md) | [`academic-lab/README.md`](./academic-lab/README.md) | Academic research monorepo and Docusaurus knowledge base. |
+
+## Identity Guardrails
+
+- **Git Identity Override**: `Tupynamba Lucas V. R.` (`tupynambalucas@gmail.com`) signed with `~/.ssh/github_tupynambalucas_ed25519.pub` (auto-selected via `.gitconfig` conditional include).
