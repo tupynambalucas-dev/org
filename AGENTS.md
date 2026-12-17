@@ -19,7 +19,7 @@ mani sync --tags core
 | **Core** | **Org References (`references/`)** | [`references/AGENTS.md`](./references/AGENTS.md) | [`references/README.md`](./references/README.md) | Cross-repo Diataxis hub & enterprise token governance. |
 | **Core** | **Governance (`.github`, `.github-private`)** | [`.github/AGENTS.md`](./.github/AGENTS.md) | [`.github-private/AGENTS.md`](./.github-private/AGENTS.md) | Community defaults, reusable workflows, private AI policies. |
 | **Core** | **Agent Mesh (`agent-mesh/`)** | [`agent-mesh/AGENTS.md`](./agent-mesh/AGENTS.md) | [`agent-mesh/README.md`](./agent-mesh/README.md) | Open Host Service: MCP servers, 18 domain plugins, skills. |
-| **Core** | **Foundation (`foundation/`)** | [`foundation/AGENTS.md`](./foundation/AGENTS.md) | [`foundation/README.md`](./foundation/README.md) | Open Host Service: Machine identities, Token Broker, WSL2, `gh-tl`. |
+| **Core** | **Foundation (`foundation/`)** | [`foundation/AGENTS.md`](./foundation/AGENTS.md) | [`foundation/README.md`](./foundation/README.md) | Open Host Service: Machine identities, Identity Portal, WSL2, `gh-tl`. |
 | **Core** | **Platform (`platform/`)** | [`platform/AGENTS.md`](./platform/AGENTS.md) | [`platform/README.md`](./platform/README.md) | Platform runtime & Published Language (`shared/core`, `shared/config`). |
 | **Core** | **Docs Hub (`docs/`)** | [`docs/AGENTS.md`](./docs/AGENTS.md) | [`docs/README.md`](./docs/README.md) | Multi-portal Docusaurus v3 delivery (`docs-core`, `docs-ecosystem`). |
 | **Prod** | **Ecosystem (`ecosystem/`)** | [`ecosystem/AGENTS.md`](./ecosystem/AGENTS.md) | [`ecosystem/README.md`](./ecosystem/README.md) | Commercial SaaS, internal assets, OSS, and B2B client portfolio. |
@@ -38,5 +38,5 @@ mani sync --tags core
 ## Required Skills
 
 - **Atelier**: `router-architect`, `skill-architect`, `rule-architect`, `hook-architect`, `plugin-architect`, `plan-architect`.
-- **Identity & Secrets**: `app-manifest-architect`, `github-app-operator`, `discord-app-operator`, `gcloud-app-operator`, `identity-portal-dev`, `identity-pr-gates`, `token-broker-operator`, `infisical-vault-operator`, `secret-rotation-operator`.
+- **Identity & Secrets**: `app-manifest-architect`, `github-app-operator`, `discord-app-operator`, `gcloud-app-operator`, `identity-portal-dev`, `identity-pr-gates`, `infisical-vault-operator`, `secret-rotation-operator`.
 - **GitHub & Repo**: `github-org-operator`, `github-ruleset-operator`, `github-security-auditor`, `github-repo-architect`, `readme-architect`, `readme-auditor`, `pnpm-workspace-architect`, `community-health-architect`, `license-architect`, `mani-operator`, `github-flow-operator`, `ci-workflow-architect`, `ci-run-debugger`, `release-please-operator`, `changelog-cliff-operator`.
