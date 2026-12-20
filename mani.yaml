@@ -136,6 +136,12 @@ projects:
     desc: Proprietary hybrid spatial social ecosystem and WebGPU/Three.js simulation engine.
     tags: [ecosystem, internal, proprietary, tessel, monorepo]
 
+  tupijara:
+    path: ecosystem/clients/tupijara
+    url: git@github.com:tupynambalucas-dev/tupijara.git
+    desc: Private B2B client Bounded Context monorepo for Tupijara sites (sites/kaa) and shared primitives.
+    tags: [ecosystem, clients, private, tupijara, monorepo]
+
   # --- TIER 3: DEVELOPER PROFESSIONAL NAMESPACE (user/* -> tupynambalucas/*) ---
   profile:
     path: user/profile
