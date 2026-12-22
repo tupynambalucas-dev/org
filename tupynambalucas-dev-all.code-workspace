@@ -45,6 +45,10 @@
       "path": "ecosystem/internal/tessel"
     },
     {
+      "name": "[ECO] tupijara (B2B Client Monorepo)",
+      "path": "ecosystem/clients/tupijara"
+    },
+    {
       "name": "[USER] profile (Developer Professional Profile)",
       "path": "user/profile"
     },
