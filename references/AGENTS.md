@@ -1,8 +1,5 @@
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the references bounded context of tupynambalucas-dev/org. If you have not read "../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
 # Organization Documentation Subsystem Agent Context Router (`org/references`)
@@ -13,9 +10,15 @@ Layer-2 bounded context router for cross-repository architectural documentation 
 
 ```bash
 node ../agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audit-agents.cjs --repo .. --strict
+node ../agent-mesh/plugins/packages/github-repo/skills/readme-auditor/scripts/audit-readme.cjs ./README.md
 ```
 
-## Navigation by Quadrant
+## Architectural Boundaries & Ubiquitous Language
+
+- **Diataxis Separation**: Strictly partition content into Tutorials (learning), How-To Guides (task recipes), Reference (deterministic specs/catalogs), and Explanation (architectural rationale).
+- **Cross-Repo Authority**: Serves as the authoritative specification hub for enterprise token planes (`ci-`, `ops-`, `app-`, `bot-`, `sys-`, `audit-`), permission ceilings, and DDD boundaries.
+
+## Navigation Table
 
 | Quadrant | Entrypoint | Focus |
 | :--- | :--- | :--- |
@@ -25,12 +28,16 @@ node ../agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audi
 | **Reference** | [`reference/`](./reference/) | Deterministic specifications and catalogs ([Token Taxonomy & Catalog](./reference/token-taxonomy-and-catalog.md)). |
 | **Explanation** | [`explanation/`](./explanation/) | Architectural reasoning and DDD boundaries ([Token Planes & DDD Boundaries](./explanation/token-planes-prefixes-and-ddd-boundaries.md)). |
 
-## Scoped Guardrails
+## Operational & Security Guardrails
 
-- **Strict Diataxis Separation**: Never mix tutorial steps, reference tables, and architectural rationale in the same quadrant.
 - **Layer 4+ Prohibition**: Quadrant folders (`tutorials/`, `how-to-guides/`, `reference/`, `explanation/`) MUST NOT declare child `AGENTS.md` or boilerplate `README.md`.
-- **Artifact Isolation**: Active and archived `pt-BR` plan suites reside in `../.agents/plans/`, never in `references/`.
+- **Zero-Plaintext-Secret Invariant**: Use `<YOUR_VARIABLE_NAME>` placeholders in all runbooks and catalogs; never embed live tokens or keys.
+- **Relative Link Hygiene**: All intra-repository links MUST use relative paths (`./`, `../`) verified on disk.
+
+## Architectural Plans & Dual-Storage Matrix
+
+- Active and archived `pt-BR` plan suites reside in `../.agents/plans/{pending,backlog,completed,superseded}/<slug>/` (mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`), never inside `references/`.
 
 ## Required Skills
 
-- `docusaurus-architect`, `readme-architect`, `router-architect`.
+- `docusaurus-architect`, `readme-architect`, `readme-auditor`, `router-architect`.

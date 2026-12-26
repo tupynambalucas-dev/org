@@ -11,29 +11,35 @@ mani run audit-agents
 mani sync --tags core
 ```
 
-## Context Map & Workspace Navigation
+## Architectural Boundaries & Ubiquitous Language
+
+- **Orchestrator Role**: Coordinates sovereign repositories declaratively via [`mani.yaml`](./mani.yaml) without coupling Git histories; Git submodules (`160000` gitlinks) are permanently forbidden.
+- **Tier Taxonomy**: `core` (governance, agent-mesh, foundation, platform, docs), `ecosystem` (commercial SaaS, internal assets, OSS, clients), and `user` (`@tupynambalucas` personal namespace).
+- **Dual Plugin Consumption**: Root [`.agents/plugins.json`](./.agents/plugins.json) loads `agent-mesh/plugins/packages` directly for hot-reload; standalone repos consume `@tupynambalucas-dev/agent-mesh` via `catalogs.plugins-stack`.
+
+## Bounded Context Navigation
 
 | Tier | Repository / Unit | Context Router | Documentation | DDD Role |
 | :---: | :--- | :--- | :--- | :--- |
 | **Root** | **Org Orchestrator (`.`)** | [`AGENTS.md`](./AGENTS.md) | [`README.md`](./README.md) | Context Map & Mani orchestrator ([`mani.yaml`](./mani.yaml)). |
 | **Core** | **Org References (`references/`)** | [`references/AGENTS.md`](./references/AGENTS.md) | [`references/README.md`](./references/README.md) | Cross-repo Diataxis hub & enterprise token governance. |
 | **Core** | **Governance (`.github`, `.github-private`)** | [`.github/AGENTS.md`](./.github/AGENTS.md) | [`.github-private/AGENTS.md`](./.github-private/AGENTS.md) | Community defaults, reusable workflows, private AI policies. |
-| **Core** | **Agent Mesh (`agent-mesh/`)** | [`agent-mesh/AGENTS.md`](./agent-mesh/AGENTS.md) | [`agent-mesh/README.md`](./agent-mesh/README.md) | Open Host Service: MCP servers, 18 domain plugins, skills. |
+| **Core** | **Agent Mesh (`agent-mesh/`)** | [`agent-mesh/AGENTS.md`](./agent-mesh/AGENTS.md) | [`agent-mesh/README.md`](./agent-mesh/README.md) | Open Host Service: MCP servers, domain plugins, skills. |
 | **Core** | **Foundation (`foundation/`)** | [`foundation/AGENTS.md`](./foundation/AGENTS.md) | [`foundation/README.md`](./foundation/README.md) | Open Host Service: Machine identities, Identity Portal, WSL2, `gh-tl`. |
 | **Core** | **Platform (`platform/`)** | [`platform/AGENTS.md`](./platform/AGENTS.md) | [`platform/README.md`](./platform/README.md) | Platform runtime & Published Language (`shared/core`, `shared/config`). |
 | **Core** | **Docs Hub (`docs/`)** | [`docs/AGENTS.md`](./docs/AGENTS.md) | [`docs/README.md`](./docs/README.md) | Multi-portal Docusaurus v3 delivery (`docs-core`, `docs-ecosystem`). |
 | **Prod** | **Ecosystem (`ecosystem/`)** | [`ecosystem/AGENTS.md`](./ecosystem/AGENTS.md) | [`ecosystem/README.md`](./ecosystem/README.md) | Commercial SaaS, internal assets, OSS, and B2B client portfolio. |
 | **User** | **Developer (`user/`)** | [`user/AGENTS.md`](./user/AGENTS.md) | [`user/README.md`](./user/README.md) | Personal `@tupynambalucas` namespace (`profile/`, `academic-lab/`). |
 
-## Operational & Plugin Guardrails
+## Operational & Security Guardrails
 
-- **Dual Plugin Consumption**: Root [`.agents/plugins.json`](./.agents/plugins.json) loads `agent-mesh/plugins/packages` directly for hot-reload; standalone repos consume `@tupynambalucas-dev/agent-mesh` via `catalogs.plugins-stack`.
-- **Sovereign Repositories**: Managed via `mani`; Git submodules (`160000` gitlinks) are permanently forbidden.
-- **3-Layer Ceiling & Global Rules**: Inherited globally from `agent-mesh/plugins/packages/atelier/rules/AGENTS.md` (never duplicate in child routers).
+- **3-Layer Ceiling & Global Rules**: Inherited globally from `agent-mesh/plugins/packages/atelier/rules/AGENTS.md`; never duplicate universal invariants in child routers.
+- **Zero-Plaintext-Secret Invariant**: Resolve credentials exclusively via Infisical (`infisical run -- ...`) or process environment variables; never commit `.env` files.
+- **Sovereign Git Boundaries**: Run Git mutations strictly inside the target repository boundary; never mix commits across sibling repositories.
 
 ## Architectural Plans & Dual-Storage Matrix
 
-- Plans reside under `<target-repo>/.agents/plans/{pending,completed,superseded}/<slug>/` in `pt-BR` and stay mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`.
+- Plans reside under `<target-repo>/.agents/plans/{pending,backlog,completed,superseded}/<slug>/` in `pt-BR` and stay mirrored with SHA-256 parity in `<appDataDir>/brain/<conversation-id>/<slug>/`.
 
 ## Required Skills
 
