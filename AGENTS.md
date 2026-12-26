@@ -23,7 +23,7 @@ mani sync --tags core
 | **Core** | **Platform (`platform/`)** | [`platform/AGENTS.md`](./platform/AGENTS.md) | [`platform/README.md`](./platform/README.md) | Platform runtime & Published Language (`shared/core`, `shared/config`). |
 | **Core** | **Docs Hub (`docs/`)** | [`docs/AGENTS.md`](./docs/AGENTS.md) | [`docs/README.md`](./docs/README.md) | Multi-portal Docusaurus v3 delivery (`docs-core`, `docs-ecosystem`). |
 | **Prod** | **Ecosystem (`ecosystem/`)** | [`ecosystem/AGENTS.md`](./ecosystem/AGENTS.md) | [`ecosystem/README.md`](./ecosystem/README.md) | Commercial SaaS, internal assets, OSS, and B2B client portfolio. |
-| **User** | **Developer (`user/`)** | [`user/profile/AGENTS.md`](./user/profile/AGENTS.md) | [`user/academic-lab/AGENTS.md`](./user/academic-lab/AGENTS.md) | Personal `@tupynambalucas` profile and academic lab. |
+| **User** | **Developer (`user/`)** | [`user/AGENTS.md`](./user/AGENTS.md) | [`user/README.md`](./user/README.md) | Personal `@tupynambalucas` namespace (`profile/`, `academic-lab/`). |
 
 ## Operational & Plugin Guardrails
 

@@ -1,8 +1,5 @@
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the user professional namespace (org/user). If you have not read "../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
 # User Professional Subsystem Agent Context Router (`org/user`)

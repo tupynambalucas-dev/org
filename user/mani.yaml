@@ -25,6 +25,15 @@ specs:
     forks: 4
     ignore_errors: false
     ignore_non_existing: true
+    omit_empty_rows: false
+
+  dirty-table:
+    output: table
+    parallel: true
+    forks: 4
+    ignore_errors: false
+    ignore_non_existing: true
+    omit_empty_rows: true
 
 themes:
   enterprise:
@@ -65,6 +74,13 @@ tasks:
     spec: parallel-stream
     cmd: git status -s
 
+  dirty:
+    desc: Display table of only developer professional projects with uncommitted changes
+    target: all
+    spec: dirty-table
+    theme: enterprise
+    cmd: git status -s
+
   branch:
     desc: Display current active branch for developer professional projects
     target: all
@@ -79,7 +95,20 @@ tasks:
     cmd: git fetch origin --prune
 
   pull:
-    desc: Pull latest main branch updates across developer professional projects
+    desc: Pull latest main branch updates safely (fast-forward only) across developer professional projects
     target: all
     spec: parallel-stream
-    cmd: git pull origin main
+    cmd: git pull --ff-only origin main
+
+  overview:
+    desc: Comprehensive developer namespace audit table (branch, status, last commit)
+    target: all
+    spec: parallel-table
+    theme: enterprise
+    commands:
+      - name: Branch
+        cmd: git rev-parse --abbrev-ref HEAD
+      - name: Dirty
+        cmd: git status -s
+      - name: Last Commit
+        cmd: git log -1 --format="%h %s (%cr)"
