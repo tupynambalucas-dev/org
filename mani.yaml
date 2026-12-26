@@ -47,12 +47,16 @@ themes:
 targets:
   all:
     all: true
+  meta:
+    tags: [meta]
   org-only:
     tags_expr: 'core || ecosystem'
   core:
     tags: [core]
   ecosystem:
     tags: [ecosystem]
+  ecosystem-children:
+    tags_expr: 'ecosystem && !meta'
   commercial:
     tags: [commercial]
   internal:
@@ -183,10 +187,10 @@ tasks:
     cmd: git fetch origin --prune
 
   pull:
-    desc: Pull latest main branch updates across all synced projects
+    desc: Pull latest main branch updates safely (fast-forward only) across all synced projects
     target: all
     spec: parallel-stream
-    cmd: git pull origin main
+    cmd: git pull --ff-only origin main
 
   overview:
     desc: Comprehensive multi-repository audit table (branch, status, last commit)
