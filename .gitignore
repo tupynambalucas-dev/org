@@ -2,6 +2,9 @@
 node_modules/
 .pnpm-store/
 
+# Local CLI Caches
+.cloudflare/
+
 # OS and Editor files
 .DS_Store
 Thumbs.db
