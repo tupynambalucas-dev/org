@@ -50,10 +50,11 @@ mani run status
 # Review branch status in table format
 mani run branch
 
-# Fetch latest changes
+# Fetch and fast-forward pull latest remote updates (use after PRs/releases)
 mani run fetch
+mani run pull
 
-# Synchronize all repositories
+# Clone missing repositories declared in mani.yaml (does NOT fetch/pull existing clones)
 mani sync
 ```
 

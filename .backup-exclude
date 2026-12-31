@@ -1,0 +1,10 @@
+# Dedicated secret & private key exclusions for outbound mirrors and cloud backups
+.env
+.env.*
+*.env.*
+.dev.vars
+.dev.vars.*
+keys/
+user/ssh/
+*.pem
+*.key

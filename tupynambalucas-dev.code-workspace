@@ -30,7 +30,14 @@
     }
   ],
   "settings": {
-    "git.autoRepositoryDetection": true,
+    "git.autoRepositoryDetection": "openEditors",
+    "npm.autoDetect": "off",
+    "typescript.tsc.autoDetect": "off",
+    "typescript.tsserver.useSyntaxServer": "auto",
+    "typescript.tsserver.maxTsServerMemory": 4096,
+    "typescript.tsserver.experimental.enableProjectDiagnostics": false,
+    "json.schemaDownload.enable": true,
+    "json.schemas": [],
     "search.useIgnoreFiles": false,
     "search.useGlobalIgnoreFiles": false,
     "search.useParentIgnoreFiles": false,
@@ -42,21 +49,61 @@
       "**/.git": true,
       "**/dist": true,
       "**/.docusaurus": true,
-      "**/.turbo": true
+      "**/.turbo": true,
+      "**/.next": true,
+      "**/.wrangler": true,
+      "ecosystem/**": true,
+      "user/**": true,
+      "**/upstream/tools/**": true,
+      "**/upstream/wsl/**": true,
+      "**/upstream/terminal/**": true
     },
     "files.exclude": {
-      "ecosystem": true,
-      "user": true,
       "**/.github": false,
       "**/.github-private": false,
-      "**/.git": true
+      "**/.git": true,
+      "user/ssh": true
     },
     "files.watcherExclude": {
       "**/.git/objects/**": true,
       "**/.git/subtree-cache/**": true,
       "**/node_modules/**": true,
       "**/.pnpm-store/**": true,
-      "**/dist/**": true
+      "**/dist/**": true,
+      "**/.turbo/**": true,
+      "**/.next/**": true,
+      "**/.wrangler/**": true,
+      "**/.docusaurus/**": true,
+      "**/upstream/tools/**": true,
+      "**/upstream/wsl/**": true,
+      "**/upstream/terminal/**": true
+    },
+    "tree-generator.defaultDepth": 15,
+    "tree-generator.exclude": {
+      "references": true,
+      ".agents": true,
+      ".cloudflare": true,
+      ".vscode": true,
+      ".turbo": true,
+      "keys": true,
+      "node_modules": true,
+      "dist": true,
+      "build": true,
+      "out": true,
+      ".git": true,
+      ".venv": true,
+      "venv": true,
+      "env": true,
+      ".env": true,
+      "target": true,
+      "bin": true,
+      "obj": true,
+      ".vs": true,
+      ".idea": true,
+      "*.pyc": true,
+      "*.log": true,
+      "*.tmp": true,
+      "*.cache": true
     }
   },
   "extensions": {
@@ -67,6 +114,7 @@
       "emanuelebartolesi.taskdeck",
       "esbenp.prettier-vscode",
       "github.vscode-github-actions",
+      "ms-vscode-remote.remote-wsl",
       "redhat.vscode-yaml",
       "shd101wyy.markdown-preview-enhanced",
       "unifiedjs.vscode-mdx"
@@ -77,8 +125,8 @@
     "tasks": [
       {
         "label": "Antigravity CLI (Org Scope)",
-        "type": "process",
-        "command": "wt.exe",
+        "type": "shell",
+        "command": "agy",
         "windows": {
           "command": "wt.exe",
           "args": [
@@ -90,12 +138,57 @@
             "agy"
           ]
         },
+        "linux": {
+          "command": "agy",
+          "options": {
+            "cwd": "${workspaceFolder:org (Master Organization Orchestrator)}"
+          }
+        },
         "problemMatcher": []
       },
       {
-        "label": "Mani: Sync All Repositories",
+        "label": "Antigravity CLI: Nicoly (Org Scope)",
         "type": "shell",
-        "command": "mani sync",
+        "command": "agy --agent nicoly",
+        "windows": {
+          "command": "wt.exe",
+          "args": [
+            "-d",
+            "${workspaceFolder:org (Master Organization Orchestrator)}",
+            "powershell.exe",
+            "-NoExit",
+            "-Command",
+            "agy --agent nicoly"
+          ]
+        },
+        "linux": {
+          "command": "agy",
+          "args": [
+            "--agent",
+            "nicoly"
+          ],
+          "options": {
+            "cwd": "${workspaceFolder:org (Master Organization Orchestrator)}"
+          }
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Mani: Bootstrap (Safe 2-Stage Sync)",
+        "type": "shell",
+        "command": "mani run bootstrap",
+        "problemMatcher": []
+      },
+      {
+        "label": "Mani: Fetch & Pull All Main",
+        "type": "shell",
+        "command": "mani run fetch && mani run pull",
+        "problemMatcher": []
+      },
+      {
+        "label": "Mani: Audit Parity & Gitlinks",
+        "type": "shell",
+        "command": "mani run audit-mani",
         "problemMatcher": []
       },
       {
