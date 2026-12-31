@@ -1,0 +1,23 @@
+# https://taskfile.dev
+# tupynambalucas-dev/org cross-platform task runner companion to mani.yaml
+
+version: '3'
+
+set: [pipefail]
+
+includes:
+  audit:
+    taskfile: ./taskfiles/audit.yml
+  sync:
+    taskfile: ./taskfiles/sync.yml
+  backup:
+    taskfile: ./taskfiles/backup.yml
+  external:
+    taskfile: ./taskfiles/external.yml
+
+tasks:
+  default:
+    desc: List available org tasks
+    silent: true
+    cmds:
+      - task --list

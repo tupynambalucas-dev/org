@@ -112,7 +112,7 @@ projects:
   foundation:
     path: foundation
     url: git@github.com:tupynambalucas-dev/foundation.git
-    desc: Sovereign foundation monorepo hosting WSL2 distributions, CLI suite, identities, and virtualization.
+    desc: Sovereign foundation monorepo hosting WSL2 distributions, CLI suite, identities, and cloud IaC.
     tags: [core, foundation, tooling, cli, identity, monorepo]
 
   external:
@@ -227,7 +227,7 @@ tasks:
     desc: Audit hierarchical AGENTS.md context routers across all synced repositories
     target:
       projects: [org]
-    cmd: node ./agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audit-agents.cjs --all
+    cmd: task audit:agents
 
   bootstrap:
     desc: Safe 2-stage bootstrap for nested meta-repos (clones meta layer before parallel child sync)
@@ -243,53 +243,7 @@ tasks:
     desc: Validate mani schemas, sync_gitignore invariant, zero 160000 gitlinks, and cross-manifest parity
     target:
       projects: [org]
-    shell: node
-    cmd: |
-      const fs = require('fs');
-      const { execFileSync } = require('child_process');
-      const run = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-      run('mani', ['check']);
-      if (fs.existsSync('external/mani.yaml')) {
-        run('mani', ['-c', 'external/mani.yaml', 'check']);
-      }
-      for (const repo of ['.', 'ecosystem', 'foundation', 'external']) {
-        if (fs.existsSync(`${repo}/.git`)) {
-          const stage = run('git', ['-C', repo, 'ls-files', '--stage']);
-          if (/^160000 /m.test(stage)) {
-            console.error(`ERROR: 160000 gitlink detected in ${repo}`);
-            process.exit(1);
-          }
-        }
-      }
-      const manifests = ['mani.yaml', 'ecosystem/mani.yaml', 'user/mani.yaml', 'external/mani.yaml'];
-      for (const mf of manifests) {
-        if (fs.existsSync(mf)) {
-          const content = fs.readFileSync(mf, 'utf8');
-          if (!/^\s*sync_gitignore:\s*false\s*$/m.test(content)) {
-            console.error(`ERROR: sync_gitignore: false missing in ${mf}`);
-            process.exit(1);
-          }
-        }
-      }
-      if (fs.existsSync('external/scripts/audit-external.mjs')) {
-        run('node', ['external/scripts/audit-external.mjs', '--check']);
-      }
-      const parseProjects = (args) => {
-        const out = run('mani', args);
-        return out.split(/\r?\n/).slice(2).map((l) => l.split('|')[1]?.trim()).filter(Boolean);
-      };
-      const orgProjects = new Set(parseProjects(['list', 'projects', '--output', 'markdown']));
-      for (const sub of ['ecosystem/mani.yaml', 'user/mani.yaml']) {
-        if (fs.existsSync(sub)) {
-          for (const p of parseProjects(['-c', sub, 'list', 'projects', '--output', 'markdown'])) {
-            if (!orgProjects.has(p)) {
-              console.error(`ERROR: project '${p}' from ${sub} is missing in org/mani.yaml`);
-              process.exit(1);
-            }
-          }
-        }
-      }
-      console.log('OK: mani schemas, sync_gitignore=false, zero 160000 gitlinks, and manifest parity verified.');
+    cmd: task audit:mani
 
   check-unpushed:
     desc: Check all synced repositories for local commits not yet pushed to upstream
@@ -302,130 +256,60 @@ tasks:
     desc: Selectively import local ignored state (.agents/plans, .agents/references, .env, .dev.vars) from Windows NTFS to WSL2 ext4
     target:
       projects: [org]
-    shell: bash
-    env:
-      WIN_ORG_DIR: /mnt/c/Users/tupyn/projects/org
-    cmd: |
-      set -euo pipefail
-      if [ ! -d "$WIN_ORG_DIR" ]; then
-        echo "ERROR: Windows source directory not found: $WIN_ORG_DIR" >&2
-        exit 1
-      fi
-      rsync -avh --no-perms --no-owner --no-group --modify-window=1 \
-        --include='*/' \
-        --include='.agents/plans/***' \
-        --include='.agents/references/***' \
-        --include='.env' \
-        --include='.dev.vars' \
-        --exclude='user/ssh/***' \
-        --exclude='keys/***' \
-        --exclude='*' \
-        "$WIN_ORG_DIR/" ./
+    cmd: task sync:import-local-state
 
   sync-from-win:
     desc: Unidirectional offline fallback rsync from Windows NTFS to WSL2 ext4 (excludes .git and build artifacts)
     target:
       projects: [org]
-    shell: bash
-    env:
-      WIN_ORG_DIR: /mnt/c/Users/tupyn/projects/org
-      RSYNC_FLAGS: ""
-    cmd: |
-      set -euo pipefail
-      if [ ! -d "$WIN_ORG_DIR" ]; then
-        echo "ERROR: Windows source directory not found: $WIN_ORG_DIR" >&2
-        exit 1
-      fi
-      rsync -avh --no-perms --no-owner --no-group --modify-window=1 \
-        --exclude-from=.sync-exclude \
-        $RSYNC_FLAGS \
-        "$WIN_ORG_DIR/" ./
+    cmd: task sync:from-win
 
   sync-to-backup:
     desc: Unidirectional mirror from WSL2 ext4 to D:\backups\org-mirror (excludes .git, builds, and secrets/SSH keys)
     target:
       projects: [org]
-    shell: bash
-    env:
-      BACKUP_DIR: /mnt/d/backups/org-mirror
-      RSYNC_FLAGS: ""
-    cmd: |
-      set -euo pipefail
-      mkdir -p "$BACKUP_DIR"
-      rsync -avh --delete --no-perms --no-owner --no-group --modify-window=1 \
-        --exclude-from=.sync-exclude \
-        --exclude-from=.backup-exclude \
-        $RSYNC_FLAGS \
-        ./ "$BACKUP_DIR/"
+    cmd: task sync:to-backup
 
   backup-restic:
     desc: Encrypted AES-256 deduplicated restic snapshot to configured RESTIC_REPOSITORY (inject creds via infisical run)
     target:
       projects: [org]
-    shell: bash
-    cmd: |
-      set -euo pipefail
-      : "${RESTIC_REPOSITORY:?Set RESTIC_REPOSITORY (e.g., s3:... or /mnt/d/backups/restic) via infisical run}"
-      : "${RESTIC_PASSWORD:?Set RESTIC_PASSWORD via infisical run}"
-      restic backup . \
-        --exclude-file=.sync-exclude \
-        --exclude-file=.backup-exclude \
-        --tag org-workstation
+    cmd: task backup:restic
 
   backup-rclone:
     desc: Unidirectional cloud sync of local plans and references via rclone (excludes .git, builds, and secrets/SSH keys)
     target:
       projects: [org]
-    shell: bash
-    env:
-      RCLONE_REMOTE: "r2:tupynambalucas-workstation-backup/org"
-      RCLONE_FLAGS: ""
-    cmd: |
-      set -euo pipefail
-      rclone sync .agents/plans "$RCLONE_REMOTE/.agents/plans" \
-        --exclude-from=.sync-exclude \
-        --exclude-from=.backup-exclude \
-        $RCLONE_FLAGS
-      if [ -d .agents/references ]; then
-        rclone sync .agents/references "$RCLONE_REMOTE/.agents/references" \
-          --exclude-from=.sync-exclude \
-          --exclude-from=.backup-exclude \
-          $RCLONE_FLAGS
-      fi
+    cmd: task backup:rclone
 
   external-sync:
     desc: Clone read-only external reference mirrors from external/mani.yaml without cd
     target:
       projects: [org]
-    shell: node
     env:
       tags: ""
-    cmd: |
-      const { execFileSync } = require('child_process');
-      const args = ['-c', 'external/mani.yaml', 'sync', '--parallel'];
-      if (process.env.tags) args.push('--tags', process.env.tags);
-      execFileSync('mani', args, { stdio: 'inherit' });
+    cmd: task external:sync
 
   external-setup:
     desc: Apply pushurl=DISABLED and sparse-checkout rules across cloned external mirrors
     target:
       projects: [org]
-    cmd: mani -c external/mani.yaml run setup
+    cmd: task external:setup
 
   external-update:
     desc: Shallow-fetch and hard-reset existing read-only external mirrors to latest HEAD
     target:
       projects: [org]
-    cmd: mani -c external/mani.yaml run update
+    cmd: task external:update
 
   external-overview:
     desc: Display read-only overview table of cloned external mirrors
     target:
       projects: [org]
-    cmd: mani -c external/mani.yaml run overview
+    cmd: task external:overview
 
   external-audit:
     desc: Validate external/mani.yaml <-> catalog.yaml parity, pushurl=DISABLED, and zero gitlinks
     target:
       projects: [org]
-    cmd: node ./external/scripts/audit-external.mjs --check
+    cmd: task external:audit
