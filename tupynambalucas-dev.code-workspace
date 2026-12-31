@@ -54,8 +54,7 @@
       "**/.wrangler": true,
       "ecosystem/**": true,
       "user/**": true,
-      "external/microsoft/**": true,
-      "external/tools/**": true
+      "external/mirrors/**": true
     },
     "files.exclude": {
       "**/.github": false,
@@ -73,8 +72,7 @@
       "**/.next/**": true,
       "**/.wrangler/**": true,
       "**/.docusaurus/**": true,
-      "external/microsoft/**": true,
-      "external/tools/**": true
+      "external/mirrors/**": true
     },
     "tree-generator.defaultDepth": 15,
     "tree-generator.exclude": {

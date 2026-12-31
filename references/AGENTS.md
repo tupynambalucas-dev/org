@@ -16,7 +16,7 @@ node ../agent-mesh/plugins/packages/github-repo/skills/readme-auditor/scripts/au
 ## Architectural Boundaries & Ubiquitous Language
 
 - **Diataxis Separation**: Strictly partition content into Tutorials (learning), How-To Guides (task recipes), Reference (deterministic specs/catalogs), and Explanation (architectural rationale).
-- **External Reference Mirrors (`tupynambalucas-dev/external`)**: Never clone third-party repositories inside `org/references/`. All read-only third-party docs and source mirrors (`tools/mani`, `microsoft/*`) live centrally in [`../external/AGENTS.md`](../external/AGENTS.md) (`mani run external-sync`, `mani run external-overview`, `mani run external-audit`).
+- **External Reference Mirrors (`tupynambalucas-dev/external`)**: Never clone third-party repositories inside `org/references/`. All read-only third-party docs and source mirrors (`mirrors/*`) live centrally in [`../external/AGENTS.md`](../external/AGENTS.md) (`mani run external-sync`, `mani run external-overview`, `mani run external-audit`).
 - **Cross-Repo Authority**: Serves as the authoritative specification hub for enterprise token planes (`ci-`, `ops-`, `app-`, `bot-`, `sys-`, `audit-`), permission ceilings, and DDD boundaries.
 
 ## Navigation Table
