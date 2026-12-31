@@ -28,23 +28,24 @@ flowchart TD
     Omni["ecosystem/commercial/omnichannel"]
     Elo["ecosystem/commercial/elo-organico"]
     Tessel["ecosystem/internal/tessel"]
+    Tupijara["ecosystem/clients/tupijara"]
     Eco --> Omni
     Eco --> Elo
     Eco --> Tessel
+    Eco --> Tupijara
   end
 
   subgraph Tier3["Tier 3: Developer Professional Space (tags: user)"]
     Profile["user/profile (@tupynambalucas/profile)"]
     AcadLab["user/academic-lab (@tupynambalucas/academic-lab)"]
-    External["user/external/* (Third-Party & Client Contracts)"]
   end
 
   Host -. "mani sync --tags core" .-> Tier1
-  Host -. "mani sync --tags ecosystem" .-> Tier2
+  Host -. "mani run bootstrap" .-> Tier2
   Host -. "mani sync --tags user" .-> Tier3
 
   classDef repo fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4;
-  class Host,Repo1,Repo2,Repo3,Repo4,Repo5,Repo6,Eco,Omni,Elo,Tessel,Profile,AcadLab,External repo;
+  class Host,Repo1,Repo2,Repo3,Repo4,Repo5,Repo6,Eco,Omni,Elo,Tessel,Tupijara,Profile,AcadLab repo;
 ```
 
 ---
@@ -63,17 +64,17 @@ flowchart TD
 | [`omnichannel`](./ecosystem/commercial/omnichannel/README.md) | `ecosystem/commercial/omnichannel` | `ecosystem`, `commercial` | `main` | [`README.md`](./ecosystem/commercial/omnichannel/README.md) | [`AGENTS.md`](./ecosystem/commercial/omnichannel/AGENTS.md) | Commercial multi-tenant omnichannel messaging gateway and FSM workflow engine. |
 | [`elo-organico`](./ecosystem/commercial/elo-organico/README.md) | `ecosystem/commercial/elo-organico` | `ecosystem`, `commercial` | `main` | [`README.md`](./ecosystem/commercial/elo-organico/README.md) | [`AGENTS.md`](./ecosystem/commercial/elo-organico/AGENTS.md) | Commercial organic product sharing and community management platform. |
 | [`tessel`](./ecosystem/internal/tessel/README.md) | `ecosystem/internal/tessel` | `ecosystem`, `internal` | `main` | [`README.md`](./ecosystem/internal/tessel/README.md) | [`AGENTS.md`](./ecosystem/internal/tessel/AGENTS.md) | Proprietary hybrid spatial social ecosystem and WebGPU/Three.js 3D simulation engine. |
+| [`tupijara`](./ecosystem/clients/tupijara/README.md) | `ecosystem/clients/tupijara` | `ecosystem`, `clients` | `main` | [`README.md`](./ecosystem/clients/tupijara/README.md) | [`AGENTS.md`](./ecosystem/clients/tupijara/AGENTS.md) | Private B2B client Bounded Context monorepo for Tupijara sites (`sites/kaa`) and shared primitives. |
 | [`user`](./user/README.md) | `user` | `user` | `main` | [`README.md`](./user/README.md) | [`AGENTS.md`](./user/AGENTS.md) | Subsystem workspace orchestrating developer professional presence, profile configuration, and academic research. |
 | [`profile`](./user/profile/README.md) | `user/profile` | `user` | `main` | [`README.md`](./user/profile/README.md) | [`AGENTS.md`](./user/profile/AGENTS.md) | Developer special GitHub profile repository and automated SVG stats renderer (`@tupynambalucas/profile`). |
 | [`academic-lab`](./user/academic-lab/README.md) | `user/academic-lab` | `user` | `main` | [`README.md`](./user/academic-lab/README.md) | [`AGENTS.md`](./user/academic-lab/AGENTS.md) | Structured knowledge engineering and AI-assisted research monorepo (`@tupynambalucas/academic-lab`). |
 
 ### Multi-Root IDE Workspaces
 
-The workstation provides domain-scoped workspaces to prevent UI clutter and ensure optimal language server performance:
-- **Core Organization Workspace**: [`tupynambalucas-dev.code-workspace`](./tupynambalucas-dev.code-workspace) (mounts `.`, `.github`, `.github-private`, `platform`, `docs`, `agent-mesh`, `foundation`).
-- **Product Ecosystem Workspace**: [`tupynambalucas-dev-ecosystem.code-workspace`](./ecosystem/tupynambalucas-dev-ecosystem.code-workspace) (mounts `ecosystem`, `commercial/*`, `internal/*`).
-- **Developer Professional Workspace**: [`tupynambalucas-user.code-workspace`](./user/tupynambalucas-user.code-workspace) (mounts `user`, `profile`, `academic-lab`).
-- **Umbrella Meta-Workspace**: [`tupynambalucas-dev-all.code-workspace`](./tupynambalucas-dev-all.code-workspace) (all 13 repositories with exclusion masks).
+The workstation provides a unified resource-optimized root workspace alongside optional domain-scoped workspaces:
+- **Unified Organization Workspace**: [`tupynambalucas-dev.code-workspace`](./tupynambalucas-dev.code-workspace) (mounts `.`, `.github`, `.github-private`, `platform`, `docs`, `agent-mesh`, `foundation`, keeps `ecosystem/` and `user/` browsable under `org` with on-demand Git/TypeScript loading and `search.exclude` / `files.watcherExclude` tuning).
+- **Product Ecosystem Workspace (Optional Focused Window)**: [`tupynambalucas-dev-ecosystem.code-workspace`](./ecosystem/tupynambalucas-dev-ecosystem.code-workspace) (mounts `ecosystem`, `commercial/*`, `internal/*`, `clients/*` for standalone or focused portfolio sessions).
+- **Developer Professional Workspace (Optional Focused Window)**: [`tupynambalucas-user.code-workspace`](./user/tupynambalucas-user.code-workspace) (mounts `user`, `profile`, `academic-lab`).
 
 ---
 
@@ -121,31 +122,32 @@ flowchart LR
 
 - **Git**: `>= 2.40` (configured with Ed25519 SSH commit signing)
 - **Node.js**: `>= 22.18` (for `pnpm` workspaces and Cloudflare's official `cf` CLI)
-- **Mani CLI**: `>= 0.30` (multi-repository orchestrator)
+- **Mani CLI**: `>= 0.36` (multi-repository orchestrator from `alajmo/mani`)
 - **Infisical CLI**: `>= 0.31` (secret management)
 - **Cloudflare CLI (`cf`)**: `>= 0.15` (installed globally via `npm install --global cf` — never Scoop/Choco)
 
-Install `mani` on Windows via Scoop (or via the corporate WSL2 distribution `tupynambalucas-dev`):
+Install `mani` via Go on Windows (or use the pre-installed `0.36.0` binary inside the corporate WSL2 distribution `tupynambalucas-dev`):
 
-```powershell
-scoop bucket add poldi https://github.com/aliesbelik/poldi
-scoop install mani
+```bash
+go install github.com/alajmo/mani@v0.36.0
 ```
 
 ### Workspace Initialization
 
-Clone the master orchestrator into `projects/org` and synchronize repositories:
+Clone the master orchestrator into `projects/org` and run the deterministic 2-stage bootstrap:
 
 ```bash
 git clone git@github.com:tupynambalucas-dev/org.git
 cd org
 
-# Synchronize all tiers (core + ecosystem + user)
-mani sync
+# Safe 2-stage bootstrap (clones meta layer before parallel child sync)
+mani run bootstrap
 
-# Or synchronize selectively by tier tag
+# Validate manifest schema, parity, and zero 160000 gitlinks
+mani run audit-mani
+
+# Or clone selectively by tier tag (never run --parallel on a clean tree before meta layer exists)
 mani sync --tags core
-mani sync --tags ecosystem
 mani sync --tags user
 ```
 
@@ -155,14 +157,17 @@ mani sync --tags user
 
 | Command | Target Scope | Description |
 | :--- | :--- | :--- |
-| `mani sync` | All repositories | Clones missing repositories across `core`, `ecosystem`, and `user` declared in [`mani.yaml`](./mani.yaml). |
-| `mani sync --tags <tag>` | Tagged tier | Selectively clones repositories matching `core`, `ecosystem`, `commercial`, `internal`, or `user`. |
+| `mani run bootstrap` | All repositories | Safe 2-stage clean clone: clones `meta` tier first, then clones remaining children in parallel. |
+| `mani sync` | Missing repos only | Sequentially clones newly declared missing repositories (does NOT `fetch` or `pull` existing clones). |
+| `mani sync --tags <tag>` | Tagged tier | Selectively clones missing repositories matching `core`, `ecosystem`, `commercial`, `internal`, `clients`, or `user`. |
+| `mani run audit-mani` | `org`, `ecosystem`, `foundation` | Runs `mani check`, verifies `sync_gitignore: false`, detects `160000` gitlinks, and checks manifest parity. |
 | `mani run status` | All synced repos | Executes `git status -s` in parallel across all existing repositories. |
 | `mani run dirty` | Dirty repos only | Displays a formatted table of only repositories containing uncommitted changes. |
 | `mani run overview` | All synced repos | Displays a consolidated audit table with active branch, dirty status, and latest commit. |
-| `mani run fetch` | All synced repos | Executes `git fetch origin --prune` in parallel across all managed repositories. |
-| `mani run pull` | All synced repos | Pulls latest `main` branch updates across all managed repositories. |
+| `mani run fetch` | All synced repos | Executes `git fetch origin --prune` in parallel across all managed repositories (use after remote PRs/releases). |
+| `mani run pull` | All synced repos | Fast-forward pulls latest `main` branch updates across all managed repositories (never use `mani sync` for this). |
 | `mani run branch` | All synced repos | Displays the active Git branch for every repository in a formatted table. |
+| `mani run upstream-overview` | Upstream mirrors | Runs read-only status across aggregated upstream references in [`upstream/mani.yaml`](./upstream/mani.yaml). |
 | `mani run verify-workstation` | `foundation` | Runs the workstation compliance verification script via `gh tl verify`. |
 
 ```bash
