@@ -1,0 +1,21 @@
+version: '3'
+
+set: [pipefail]
+
+tasks:
+  mani:
+    desc: Validate mani schemas, sync_gitignore invariant, zero 160000 gitlinks, and cross-manifest parity
+    cmds:
+      - node ./scripts/audit-mani.mjs
+
+  agents:
+    desc: Audit hierarchical AGENTS.md context routers across all synced repositories
+    cmds:
+      - node ./agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audit-agents.cjs --all
+
+  all:
+    desc: Run all organizational governance audits (mani, AGENTS.md, external mirrors)
+    cmds:
+      - task: mani
+      - task: agents
+      - node ./external/scripts/audit-external.mjs --check

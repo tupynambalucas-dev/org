@@ -1,0 +1,40 @@
+version: '3'
+
+set: [pipefail]
+
+vars:
+  RCLONE_REMOTE: '{{.RCLONE_REMOTE | default "r2:tupynambalucas-workstation-backup/org"}}'
+  RCLONE_FLAGS: '{{.RCLONE_FLAGS | default ""}}'
+
+tasks:
+  restic:
+    desc: Encrypted AES-256 deduplicated restic snapshot (inject RESTIC_REPOSITORY and RESTIC_PASSWORD via infisical run)
+    platforms: [linux]
+    preconditions:
+      - sh: test -n "$RESTIC_REPOSITORY"
+        msg: 'Set RESTIC_REPOSITORY (e.g., s3:... or /mnt/d/backups/restic) via infisical run'
+      - sh: test -n "$RESTIC_PASSWORD"
+        msg: 'Set RESTIC_PASSWORD via infisical run'
+    cmds:
+      - >-
+        restic backup .
+        --exclude-file=.sync-exclude
+        --exclude-file=.backup-exclude
+        --tag org-workstation
+
+  rclone:
+    desc: Unidirectional cloud sync of local plans and references via rclone (excludes .git, builds, and secrets/SSH keys)
+    platforms: [linux]
+    cmds:
+      - >-
+        rclone sync .agents/plans "{{.RCLONE_REMOTE}}/.agents/plans"
+        --exclude-from=.sync-exclude
+        --exclude-from=.backup-exclude
+        {{.RCLONE_FLAGS}}
+      - |
+        if [ -d .agents/references ]; then
+          rclone sync .agents/references "{{.RCLONE_REMOTE}}/.agents/references" \
+            --exclude-from=.sync-exclude \
+            --exclude-from=.backup-exclude \
+            {{.RCLONE_FLAGS}}
+        fi

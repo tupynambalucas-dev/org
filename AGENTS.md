@@ -5,7 +5,8 @@ Layer-1 root context router and DDD Context Map entrypoint for `tupynambalucas-d
 ## Verification Commands (Commands-First)
 
 ```bash
-# Multi-repository status, bootstrap, audit, and cross-repo AGENTS.md audit
+# Multi-repository status, Taskfile list, bootstrap, and cross-repo audits
+task --list
 mani run overview
 mani run audit-mani
 mani run audit-agents
@@ -15,7 +16,7 @@ mani run external-audit
 
 ## Architectural Boundaries & Ubiquitous Language
 
-- **Orchestrator Role**: Coordinates sovereign repositories declaratively via [`mani.yaml`](./mani.yaml) without coupling Git histories; Git submodules (`160000` gitlinks) are permanently forbidden.
+- **Orchestrator Role**: Coordinates sovereign repositories declaratively via [`mani.yaml`](./mani.yaml) (multi-repo fleet) and [`Taskfile.yml`](./Taskfile.yml) (`taskfiles/*.yml` task execution) without coupling Git histories; Git submodules (`160000` gitlinks) are permanently forbidden.
 - **Tier Taxonomy**: `core` (governance, agent-mesh, foundation, platform, docs), `ecosystem` (commercial SaaS, internal assets, OSS, clients), and `user` (`@tupynambalucas` personal namespace).
 - **Dual Plugin Consumption**: Root [`.agents/plugins.json`](./.agents/plugins.json) loads `agent-mesh/plugins/packages` directly for hot-reload; standalone repos consume `@tupynambalucas-dev/agent-mesh` via `catalogs.plugins-stack`.
 

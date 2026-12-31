@@ -1,0 +1,35 @@
+version: '3'
+
+set: [pipefail]
+
+tasks:
+  sync:
+    desc: Clone read-only external reference mirrors from external/mani.yaml (optional TAGS=foundation)
+    cmds:
+      - |
+        TARGET_TAGS="${TAGS:-${tags:-}}"
+        if [ -n "$TARGET_TAGS" ]; then
+          mani -c external/mani.yaml sync --parallel --tags "$TARGET_TAGS"
+        else
+          mani -c external/mani.yaml sync --parallel
+        fi
+
+  setup:
+    desc: Apply pushurl=DISABLED and sparse-checkout rules across cloned external mirrors
+    cmds:
+      - mani -c external/mani.yaml run setup
+
+  update:
+    desc: Shallow-fetch and hard-reset existing read-only external mirrors to latest HEAD
+    cmds:
+      - mani -c external/mani.yaml run update
+
+  overview:
+    desc: Display read-only overview table of cloned external mirrors
+    cmds:
+      - mani -c external/mani.yaml run overview
+
+  audit:
+    desc: Validate external/mani.yaml <-> catalog.yaml parity, pushurl=DISABLED, and zero gitlinks
+    cmds:
+      - node ./external/scripts/audit-external.mjs --check
