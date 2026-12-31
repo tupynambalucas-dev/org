@@ -13,9 +13,7 @@
     "**/.turbo": true,
     "**/.next": true,
     "**/.wrangler": true,
-    "**/upstream/tools/**": true,
-    "**/upstream/wsl/**": true,
-    "**/upstream/terminal/**": true
+    "external/mirrors/**": true
   },
   "files.exclude": {
     "**/.github": false,
@@ -32,8 +30,6 @@
     "**/.next/**": true,
     "**/.wrangler/**": true,
     "**/.docusaurus/**": true,
-    "**/upstream/tools/**": true,
-    "**/upstream/wsl/**": true,
-    "**/upstream/terminal/**": true
+    "external/mirrors/**": true
   }
 }
