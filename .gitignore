@@ -39,6 +39,7 @@ agent-mesh/
 platform/
 docs/
 foundation/
+external/
 ecosystem/
 
 # Developer Professional Individual Namespace (Preserves user/.gitkeep directory anchor)

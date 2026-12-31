@@ -115,6 +115,12 @@ projects:
     desc: Sovereign foundation monorepo hosting WSL2 distributions, CLI suite, identities, and virtualization.
     tags: [core, foundation, tooling, cli, identity, monorepo]
 
+  external:
+    path: external
+    url: git@github.com:tupynambalucas-dev/external.git
+    desc: Centralized read-only external reference mirrors catalog and Mani orchestrator (tupynambalucas-dev/external).
+    tags: [core, external, references]
+
   # --- TIER 2: PRODUCT PORTFOLIO & ECOSYSTEM (tupynambalucas-dev/ecosystem & products) ---
   ecosystem:
     path: ecosystem
@@ -243,10 +249,10 @@ tasks:
       const { execFileSync } = require('child_process');
       const run = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
       run('mani', ['check']);
-      if (fs.existsSync('upstream/mani.yaml')) {
-        run('mani', ['-c', 'upstream/mani.yaml', 'check']);
+      if (fs.existsSync('external/mani.yaml')) {
+        run('mani', ['-c', 'external/mani.yaml', 'check']);
       }
-      for (const repo of ['.', 'ecosystem', 'foundation']) {
+      for (const repo of ['.', 'ecosystem', 'foundation', 'external']) {
         if (fs.existsSync(`${repo}/.git`)) {
           const stage = run('git', ['-C', repo, 'ls-files', '--stage']);
           if (/^160000 /m.test(stage)) {
@@ -255,7 +261,7 @@ tasks:
           }
         }
       }
-      const manifests = ['mani.yaml', 'ecosystem/mani.yaml', 'user/mani.yaml', 'upstream/mani.yaml', 'foundation/upstream/mani.yaml'];
+      const manifests = ['mani.yaml', 'ecosystem/mani.yaml', 'user/mani.yaml', 'external/mani.yaml'];
       for (const mf of manifests) {
         if (fs.existsSync(mf)) {
           const content = fs.readFileSync(mf, 'utf8');
@@ -264,6 +270,9 @@ tasks:
             process.exit(1);
           }
         }
+      }
+      if (fs.existsSync('external/scripts/audit-external.mjs')) {
+        run('node', ['external/scripts/audit-external.mjs', '--check']);
       }
       const parseProjects = (args) => {
         const out = run('mani', args);
@@ -384,8 +393,8 @@ tasks:
           $RCLONE_FLAGS
       fi
 
-  upstream-sync:
-    desc: Clone aggregated read-only upstream repositories from org/upstream/mani.yaml without cd
+  external-sync:
+    desc: Clone read-only external reference mirrors from external/mani.yaml without cd
     target:
       projects: [org]
     shell: node
@@ -393,24 +402,30 @@ tasks:
       tags: ""
     cmd: |
       const { execFileSync } = require('child_process');
-      const args = ['-c', 'upstream/mani.yaml', 'sync', '--parallel'];
+      const args = ['-c', 'external/mani.yaml', 'sync', '--parallel'];
       if (process.env.tags) args.push('--tags', process.env.tags);
       execFileSync('mani', args, { stdio: 'inherit' });
 
-  upstream-setup:
-    desc: Apply pushurl=DISABLED and sparse-checkout rules across cloned upstream repositories
+  external-setup:
+    desc: Apply pushurl=DISABLED and sparse-checkout rules across cloned external mirrors
     target:
       projects: [org]
-    cmd: mani -c upstream/mani.yaml run setup
+    cmd: mani -c external/mani.yaml run setup
 
-  upstream-update:
-    desc: Shallow-fetch and hard-reset existing read-only upstream repositories to latest upstream HEAD
+  external-update:
+    desc: Shallow-fetch and hard-reset existing read-only external mirrors to latest HEAD
     target:
       projects: [org]
-    cmd: mani -c upstream/mani.yaml run update
+    cmd: mani -c external/mani.yaml run update
 
-  upstream-overview:
-    desc: Display read-only overview table of cloned upstream repositories
+  external-overview:
+    desc: Display read-only overview table of cloned external mirrors
     target:
       projects: [org]
-    cmd: mani -c upstream/mani.yaml run overview
+    cmd: mani -c external/mani.yaml run overview
+
+  external-audit:
+    desc: Validate external/mani.yaml <-> catalog.yaml parity, pushurl=DISABLED, and zero gitlinks
+    target:
+      projects: [org]
+    cmd: node ./external/scripts/audit-external.mjs --check
