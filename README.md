@@ -21,6 +21,7 @@ flowchart TD
     Repo4["platform (Core Platform Monorepo)"]
     Repo5["docs (Sovereign Documentation Hub)"]
     Repo6["foundation (WSL2 DaC, Identities & CLI Monorepo)"]
+    Repo7["external (Read-Only External Reference Mirrors)"]
   end
 
   subgraph Tier2["Tier 2: Product Portfolio Ecosystem (tags: ecosystem)"]
@@ -45,7 +46,7 @@ flowchart TD
   Host -. "mani sync --tags user" .-> Tier3
 
   classDef repo fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4;
-  class Host,Repo1,Repo2,Repo3,Repo4,Repo5,Repo6,Eco,Omni,Elo,Tessel,Tupijara,Profile,AcadLab repo;
+  class Host,Repo1,Repo2,Repo3,Repo4,Repo5,Repo6,Repo7,Eco,Omni,Elo,Tessel,Tupijara,Profile,AcadLab repo;
 ```
 
 ---
@@ -60,6 +61,7 @@ flowchart TD
 | [`platform`](./platform/README.md) | `platform` | `core` | `main` | [`README.md`](./platform/README.md) | [`AGENTS.md`](./platform/AGENTS.md) | Core domain monorepo hosting Kubernetes GitOps manifests, Cortex AI gateway, studio tools, and corporate services. |
 | [`docs`](./docs/README.md) | `docs` | `core` | `main` | [`README.md`](./docs/README.md) | [`AGENTS.md`](./docs/AGENTS.md) | Sovereign documentation portal built on Docusaurus v3 with Crowdin localization. |
 | [`foundation`](./foundation/README.md) | `foundation` | `core` | `main` | [`README.md`](./foundation/README.md) | [`AGENTS.md`](./foundation/AGENTS.md) | Sovereign foundation monorepo hosting WSL2 custom distributions (`distributions/`), developer toolchain & CLI (`tools/`), machine identities and Token Broker (`identity/`), host virtualization (`virtualization/`), and documentation hub (`references/`). |
+| [`external`](./external/README.md) | `external` | `core`, `external` | `main` | [`README.md`](./external/README.md) | [`AGENTS.md`](./external/AGENTS.md) | Centralized read-only external reference mirrors catalog and Mani orchestrator (`tupynambalucas-dev/external`). |
 | [`ecosystem`](./ecosystem/README.md) | `ecosystem` | `ecosystem` | `main` | [`README.md`](./ecosystem/README.md) | [`AGENTS.md`](./ecosystem/AGENTS.md) | Product portfolio sub-meta-repository orchestrating `commercial/`, `internal/`, `oss/`, and `clients/`. |
 | [`omnichannel`](./ecosystem/commercial/omnichannel/README.md) | `ecosystem/commercial/omnichannel` | `ecosystem`, `commercial` | `main` | [`README.md`](./ecosystem/commercial/omnichannel/README.md) | [`AGENTS.md`](./ecosystem/commercial/omnichannel/AGENTS.md) | Commercial multi-tenant omnichannel messaging gateway and FSM workflow engine. |
 | [`elo-organico`](./ecosystem/commercial/elo-organico/README.md) | `ecosystem/commercial/elo-organico` | `ecosystem`, `commercial` | `main` | [`README.md`](./ecosystem/commercial/elo-organico/README.md) | [`AGENTS.md`](./ecosystem/commercial/elo-organico/AGENTS.md) | Commercial organic product sharing and community management platform. |
@@ -167,7 +169,8 @@ mani sync --tags user
 | `mani run fetch` | All synced repos | Executes `git fetch origin --prune` in parallel across all managed repositories (use after remote PRs/releases). |
 | `mani run pull` | All synced repos | Fast-forward pulls latest `main` branch updates across all managed repositories (never use `mani sync` for this). |
 | `mani run branch` | All synced repos | Displays the active Git branch for every repository in a formatted table. |
-| `mani run upstream-overview` | Upstream mirrors | Runs read-only status across aggregated upstream references in [`upstream/mani.yaml`](./upstream/mani.yaml). |
+| `mani run external-overview` | External mirrors | Runs read-only status across centralized external references in [`external/mani.yaml`](./external/mani.yaml). |
+| `mani run external-audit` | `external` | Audits `external/mani.yaml` <-> `catalog.yaml` parity, `pushurl=DISABLED`, and zero `160000` gitlinks. |
 | `mani run verify-workstation` | `foundation` | Runs the workstation compliance verification script via `gh tl verify`. |
 
 ```bash

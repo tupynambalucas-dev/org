@@ -9,7 +9,8 @@ Layer-1 root context router and DDD Context Map entrypoint for `tupynambalucas-d
 mani run overview
 mani run audit-mani
 mani run audit-agents
-mani run upstream-overview
+mani run external-overview
+mani run external-audit
 ```
 
 ## Architectural Boundaries & Ubiquitous Language
@@ -24,7 +25,7 @@ mani run upstream-overview
 | :---: | :--- | :--- | :--- | :--- |
 | **Root** | **Org Orchestrator (`.`)** | [`AGENTS.md`](./AGENTS.md) | [`README.md`](./README.md) | Context Map & Mani orchestrator ([`mani.yaml`](./mani.yaml)). |
 | **Core** | **Org References (`references/`)** | [`references/AGENTS.md`](./references/AGENTS.md) | [`references/README.md`](./references/README.md) | Cross-repo Diataxis hub & enterprise token governance. |
-| **Core** | **Org Upstreams (`upstream/`)** | [`upstream/AGENTS.md`](./upstream/AGENTS.md) | [`upstream/README.md`](./upstream/README.md) | Read-only upstream mirror aggregator (`mani` + `foundation/upstream/`). |
+| **Core** | **External Mirrors (`external/`)** | [`external/AGENTS.md`](./external/AGENTS.md) | [`external/README.md`](./external/README.md) | Centralized read-only third-party reference mirrors (`tupynambalucas-dev/external`). |
 | **Core** | **Governance (`.github`, `.github-private`)** | [`.github/AGENTS.md`](./.github/AGENTS.md) | [`.github-private/AGENTS.md`](./.github-private/AGENTS.md) | Community defaults, reusable workflows, private AI policies. |
 | **Core** | **Agent Mesh (`agent-mesh/`)** | [`agent-mesh/AGENTS.md`](./agent-mesh/AGENTS.md) | [`agent-mesh/README.md`](./agent-mesh/README.md) | Open Host Service: MCP servers, domain plugins, skills. |
 | **Core** | **Foundation (`foundation/`)** | [`foundation/AGENTS.md`](./foundation/AGENTS.md) | [`foundation/README.md`](./foundation/README.md) | Open Host Service: Machine identities, Identity Portal, WSL2, `gh-tl`. |

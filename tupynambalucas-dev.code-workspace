@@ -54,9 +54,8 @@
       "**/.wrangler": true,
       "ecosystem/**": true,
       "user/**": true,
-      "**/upstream/tools/**": true,
-      "**/upstream/wsl/**": true,
-      "**/upstream/terminal/**": true
+      "external/microsoft/**": true,
+      "external/tools/**": true
     },
     "files.exclude": {
       "**/.github": false,
@@ -74,9 +73,8 @@
       "**/.next/**": true,
       "**/.wrangler/**": true,
       "**/.docusaurus/**": true,
-      "**/upstream/tools/**": true,
-      "**/upstream/wsl/**": true,
-      "**/upstream/terminal/**": true
+      "external/microsoft/**": true,
+      "external/tools/**": true
     },
     "tree-generator.defaultDepth": 15,
     "tree-generator.exclude": {

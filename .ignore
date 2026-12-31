@@ -4,6 +4,8 @@
 !platform/
 !docs/
 !foundation/
+!external/
+!external/**
 !ecosystem/
 !ecosystem/**
 !user/

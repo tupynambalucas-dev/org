@@ -46,7 +46,20 @@ Deep architectural context, security design rationale, and Domain-Driven Design 
 
 ---
 
-## 3. Governance and Documentation Standards
+## 3. External Reference Mirrors (`tupynambalucas-dev/external`)
+
+Third-party reference source trees and documentation mirrors (`alajmo/mani`, Microsoft WSL, and Windows Terminal) are intentionally kept outside `references/` to preserve pure Diataxis quadrants. They are cataloged centrally in [`../external/README.md`](../external/README.md) and hydrated on demand from the `org/` root:
+
+```bash
+mani run external-sync
+mani run external-setup
+mani run external-overview
+mani run external-audit
+```
+
+---
+
+## 4. Governance and Documentation Standards
 
 - All documents strictly adhere to GitHub Flavored Markdown (GFM) and the Zero-Emoji Invariant.
 - All intra-repository links must be relative (`./` or `../`) and resolve to existing files on disk. Absolute `file:///` links are strictly forbidden.
