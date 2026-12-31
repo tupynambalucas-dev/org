@@ -4,15 +4,22 @@
   "search.useParentIgnoreFiles": false,
   "search.exclude": {
     "**/.github": false,
+    "**/.github-private": false,
     "**/node_modules": true,
     "**/.pnpm-store": true,
     "**/.git": true,
     "**/dist": true,
     "**/.docusaurus": true,
-    "**/.turbo": true
+    "**/.turbo": true,
+    "**/.next": true,
+    "**/.wrangler": true,
+    "**/upstream/tools/**": true,
+    "**/upstream/wsl/**": true,
+    "**/upstream/terminal/**": true
   },
   "files.exclude": {
     "**/.github": false,
+    "**/.github-private": false,
     "**/.git": true
   },
   "files.watcherExclude": {
@@ -20,6 +27,13 @@
     "**/.git/subtree-cache/**": true,
     "**/node_modules/**": true,
     "**/.pnpm-store/**": true,
-    "**/dist/**": true
+    "**/dist/**": true,
+    "**/.turbo/**": true,
+    "**/.next/**": true,
+    "**/.wrangler/**": true,
+    "**/.docusaurus/**": true,
+    "**/upstream/tools/**": true,
+    "**/upstream/wsl/**": true,
+    "**/upstream/terminal/**": true
   }
 }

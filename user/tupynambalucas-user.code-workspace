@@ -14,7 +14,12 @@
     }
   ],
   "settings": {
-    "git.autoRepositoryDetection": true,
+    "git.autoRepositoryDetection": "openEditors",
+    "npm.autoDetect": "off",
+    "typescript.tsc.autoDetect": "off",
+    "typescript.tsserver.useSyntaxServer": "auto",
+    "typescript.tsserver.maxTsServerMemory": 4096,
+    "typescript.tsserver.experimental.enableProjectDiagnostics": false,
     "search.useIgnoreFiles": false,
     "search.useGlobalIgnoreFiles": false,
     "search.useParentIgnoreFiles": false,
@@ -24,11 +29,14 @@
       "**/.git": true,
       "**/dist": true,
       "**/.docusaurus": true,
-      "**/.turbo": true
+      "**/.turbo": true,
+      "**/.next": true,
+      "**/.wrangler": true
     },
     "files.exclude": {
       "profile": true,
       "academic-lab": true,
+      "ssh": true,
       "**/.git": true
     },
     "files.watcherExclude": {
@@ -36,7 +44,11 @@
       "**/.git/subtree-cache/**": true,
       "**/node_modules/**": true,
       "**/.pnpm-store/**": true,
-      "**/dist/**": true
+      "**/dist/**": true,
+      "**/.turbo/**": true,
+      "**/.next/**": true,
+      "**/.wrangler/**": true,
+      "**/.docusaurus/**": true
     }
   },
   "extensions": {
@@ -47,6 +59,7 @@
       "emanuelebartolesi.taskdeck",
       "esbenp.prettier-vscode",
       "github.vscode-github-actions",
+      "ms-vscode-remote.remote-wsl",
       "redhat.vscode-yaml",
       "shd101wyy.markdown-preview-enhanced",
       "unifiedjs.vscode-mdx"
@@ -57,8 +70,8 @@
     "tasks": [
       {
         "label": "Antigravity CLI (User Scope)",
-        "type": "process",
-        "command": "wt.exe",
+        "type": "shell",
+        "command": "agy",
         "windows": {
           "command": "wt.exe",
           "args": [
@@ -70,12 +83,24 @@
             "agy"
           ]
         },
+        "linux": {
+          "command": "agy",
+          "options": {
+            "cwd": "${workspaceFolder:user (Professional Workspace Orchestrator)}"
+          }
+        },
         "problemMatcher": []
       },
       {
-        "label": "Mani: Sync Repositories",
+        "label": "Mani: Sync Missing Repositories",
         "type": "shell",
         "command": "mani sync",
+        "problemMatcher": []
+      },
+      {
+        "label": "Mani: Fetch & Pull All Main",
+        "type": "shell",
+        "command": "mani run fetch && mani run pull",
         "problemMatcher": []
       },
       {
